@@ -1,5 +1,11 @@
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  interpolate,
+  Sequence,
+  staticFile,
+  useVideoConfig,
+} from "remotion";
 import { Background } from "./Background";
 import { Captions } from "./Captions";
 import { CommentCard } from "./CommentCard";
@@ -13,10 +19,16 @@ export type Profil700Props = {
   take: Take;
   // true = dołącz public/voice-<take>.mp3 do ścieżki dźwiękowej.
   withVoice: boolean;
+  // true = dołącz public/music.mp3 jako podkład (ściszony pod lektora).
+  withMusic: boolean;
 };
 
-export const Profil700: React.FC<Profil700Props> = ({ take, withVoice }) => {
-  const { fps } = useVideoConfig();
+export const Profil700: React.FC<Profil700Props> = ({
+  take,
+  withVoice,
+  withMusic,
+}) => {
+  const { fps, durationInFrames } = useVideoConfig();
   const c = cues(take);
   // Licznik kończy bieg, gdy lektor kończy mówić "siedemset".
   const land = c.seven + 0.55;
@@ -42,6 +54,23 @@ export const Profil700: React.FC<Profil700Props> = ({ take, withVoice }) => {
           name="Lektor"
           src={staticFile(`voice-${take}.mp3`)}
           premountFor={fps}
+        />
+      ) : null}
+
+      {withMusic ? (
+        <Audio
+          name="Muzyka"
+          src={staticFile("music.mp3")}
+          premountFor={fps}
+          // Cicho pod lektorem, lekki wzrost przy "701" i wyciszenie na końcu.
+          volume={(f) =>
+            interpolate(
+              f,
+              [0, 0.6 * fps, c.count * fps, land * fps, (land + 1.2) * fps, durationInFrames - 1.1 * fps, durationInFrames - 1],
+              [0, 0.16, 0.16, 0.3, 0.17, 0.17, 0],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+            )
+          }
         />
       ) : null}
 

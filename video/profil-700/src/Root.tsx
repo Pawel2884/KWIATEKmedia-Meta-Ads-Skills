@@ -23,7 +23,7 @@ export const RemotionRoot: React.FC = () => {
       fps={FPS}
       width={1080}
       height={1920}
-      defaultProps={{ take: "b", withVoice: false }}
+      defaultProps={{ take: "b", withVoice: false, withMusic: false }}
       calculateMetadata={calculateMetadata}
     />
   );
