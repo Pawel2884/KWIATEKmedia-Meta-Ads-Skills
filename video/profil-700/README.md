@@ -15,3 +15,9 @@ albo `public/voice-a.mp3` (ujęcie 1) i ustaw to samo ujęcie w `take`:
     npx remotion render Profil700 out/kwiatekmedia-700.mp4 --props='{"take":"b","withVoice":true}' --crf=17
 
 Czasy słów obu ujęć są w `src/voice.ts` — od nich zależą napisy i momenty animacji.
+
+Z muzyką — są dwie drogi:
+
+- gotowy miks lektor + muzyka jako `public/voice-b.mp3` i `"withVoice":true` (muzyka jest już w pliku),
+- osobno lektor `public/voice-b.mp3` i muzyka `public/music.mp3`, wtedy
+  `--props='{"take":"b","withVoice":true,"withMusic":true}'` (muzyka sama ścisza się pod lektorem).
